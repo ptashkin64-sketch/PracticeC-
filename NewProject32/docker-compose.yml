@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: project32-postgres
+    environment:
+      - POSTGRES_PASSWORD=123
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=project32
+      - POSTGRES_HOST_AUTH_METHOD=md5  # Для совместимости с различными клиентами
+    ports:
+      - "5432:5432"  # Проброс порта для внешнего доступа
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Сохраняем данные между перезапусками
+    restart: unless-stopped
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+    name: project32-postgres-data
+
+networks:
+  app-network:
+    driver: bridge
